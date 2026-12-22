@@ -1,0 +1,60 @@
+{
+  "info": {
+    "name": "Semana 2 - Verificacion de entorno API (JSONPlaceholder)",
+    "description": "Coleccion de apoyo a la Semana 2 para verificar peticiones HTTP y diseno de aserciones con Postman/Newman. No forma parte de los casos funcionales CP-01..CP-08, pero permite comprobar la conexion real entre la web y Newman.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://jsonplaceholder.typicode.com" },
+    { "key": "userId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "API-01: GET post 1 y captura de userId",
+      "request": { "method": "GET", "url": "{{baseUrl}}/posts/1" },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));",
+            "const body = pm.response.json();",
+            "pm.test('Tiene userId y title', () => {",
+            "  pm.expect(body).to.have.property('userId');",
+            "  pm.expect(body.title).to.be.a('string');",
+            "});",
+            "pm.test('Responde en menos de 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+            "pm.collectionVariables.set('userId', String(body.userId));"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "API-02: GET usuario del post encadenado",
+      "request": { "method": "GET", "url": "{{baseUrl}}/users/{{userId}}" },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));",
+            "pm.test('El id coincide con userId', () => pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get('userId'))));"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "API-03: GET post inexistente devuelve 404",
+      "request": { "method": "GET", "url": "{{baseUrl}}/posts/99999" },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('Status 404', () => pm.response.to.have.status(404));"
+          ]
+        }
+      }]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< pe.edu.testing:unitarias >----------------------
+[INFO] Building Unitarias - verificacion del diseno de casos Semana 2 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 25014 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ unitarias ---
+[INFO] argLine set to -javaagent:C:\\Users\\USUARIO\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=D:\\testing-automatizacion\\unitarias\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ unitarias ---
+[INFO] skip non existing resourceDirectory D:\testing-automatizacion\unitarias\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ unitarias ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ unitarias ---
+[INFO] skip non existing resourceDirectory D:\testing-automatizacion\unitarias\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ unitarias ---
+[WARNING] I/O error reading dependency state: D:\testing-automatizacion\unitarias\target\classes: D:\testing-automatizacion\unitarias\target\classes
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ unitarias ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running pe.edu.testing.CasosSemana2Test
+[ERROR] Tests run: 6, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.424 s <<< FAILURE! -- in pe.edu.testing.CasosSemana2Test
+[ERROR] pe.edu.testing.CasosSemana2Test.camposObligatorios -- Time elapsed: 0.030 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: CP-01 tiene el campo pasos vacio ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:42)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:247)
+	at pe.edu.testing.CasosSemana2Test.camposObligatorios(CasosSemana2Test.java:61)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[ERROR] pe.edu.testing.CasosSemana2Test.sinResultadosInventados -- Time elapsed: 0.024 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: El catalogo de diseno no debe contener resultados inventados ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at pe.edu.testing.CasosSemana2Test.sinResultadosInventados(CasosSemana2Test.java:109)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   CasosSemana2Test.camposObligatorios:61 CP-01 tiene el campo pasos vacio ==> expected: <false> but was: <true>
+[ERROR]   CasosSemana2Test.sinResultadosInventados:109 El catalogo de diseno no debe contener resultados inventados ==> expected: <false> but was: <true>
+[INFO] 
+[ERROR] Tests run: 6, Failures: 2, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.496 s
+[INFO] Finished at: 2026-12-22T10:08:27-05:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project unitarias: There are test failures.
+[ERROR] 
+[ERROR] Please refer to D:\testing-automatizacion\unitarias\target\surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

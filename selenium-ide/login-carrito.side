@@ -1,0 +1,29 @@
+{
+  "id": "8f4f2d1e-7a9b-4c31-9f0a-semana02design",
+  "version": "3.0",
+  "name": "Semana 7 - Login y carrito (TecnoShop)",
+  "url": "http://127.0.0.1:8765/sut",
+  "tests": [{
+    "id": "c1a1b2c3-1111-4222-8333-444455556666",
+    "name": "Login valido y agregar Laptop Pro 14",
+    "commands": [
+      { "id": "a1", "comment": "", "command": "open", "target": "/", "targets": [], "value": "" },
+      { "id": "a2", "comment": "", "command": "type", "target": "id=user-name", "targets": [["id=user-name", "id"], ["name=usuario", "name"], ["css=#user-name", "css"]], "value": "standard_user" },
+      { "id": "a3", "comment": "", "command": "type", "target": "id=password", "targets": [["id=password", "id"], ["name=clave", "name"], ["css=#password", "css"]], "value": "secret_sauce" },
+      { "id": "a4", "comment": "", "command": "click", "target": "id=login-button", "targets": [["id=login-button", "id"], ["css=#login-button", "css"]], "value": "" },
+      { "id": "a5", "comment": "", "command": "assertText", "target": "css=[data-test='title']", "targets": [["css=[data-test='title']", "css"], ["css=.title", "css"]], "value": "Products" },
+      { "id": "a6", "comment": "", "command": "click", "target": "id=add-to-cart-laptop-pro", "targets": [["id=add-to-cart-laptop-pro", "id"]], "value": "" },
+      { "id": "a7", "comment": "", "command": "assertText", "target": "css=.shopping_cart_badge", "targets": [["css=.shopping_cart_badge", "css"]], "value": "1" }
+    ]
+  }],
+  "suites": [{
+    "id": "s1",
+    "name": "Semana 7 - Suite de diseno",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["c1a1b2c3-1111-4222-8333-444455556666"]
+  }],
+  "urls": ["http://127.0.0.1:8765/sut"],
+  "plugins": []
+}

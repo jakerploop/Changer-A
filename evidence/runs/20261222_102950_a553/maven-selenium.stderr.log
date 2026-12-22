@@ -1,0 +1,65 @@
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+dic. 22, 2026 10:31:21 A. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+dic. 22, 2026 10:31:33 A. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+dic. 22, 2026 10:31:38 A. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+dic. 22, 2026 10:31:42 A. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+dic. 22, 2026 10:31:45 A. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+dic. 22, 2026 10:31:47 A. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+dic. 22, 2026 10:31:48 A. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+dic. 22, 2026 10:31:48 A. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+dic. 22, 2026 10:31:51 A. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+dic. 22, 2026 10:31:52 A. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+dic. 22, 2026 10:31:53 A. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+dic. 22, 2026 10:31:55 A. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+dic. 22, 2026 10:31:56 A. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+dic. 22, 2026 10:31:57 A. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+dic. 22, 2026 10:31:59 A. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+dic. 22, 2026 10:32:00 A. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+dic. 22, 2026 10:32:01 A. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+dic. 22, 2026 10:32:02 A. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+dic. 22, 2026 10:32:03 A. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+dic. 22, 2026 10:32:04 A. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+dic. 22, 2026 10:32:15 A. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+dic. 22, 2026 10:32:26 A. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+dic. 22, 2026 10:32:37 A. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+dic. 22, 2026 10:32:38 A. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+dic. 22, 2026 10:32:39 A. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+dic. 22, 2026 10:32:51 A. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+dic. 22, 2026 10:33:02 A. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+dic. 22, 2026 10:33:13 A. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+dic. 22, 2026 10:33:14 A. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+dic. 22, 2026 10:33:15 A. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+dic. 22, 2026 10:33:27 A. M. org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+ADVERTENCIA: Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159

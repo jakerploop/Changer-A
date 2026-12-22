@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "D:\testing-automatizacion\runners\run_semana2.py", line 300, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "D:\testing-automatizacion\runners\run_semana2.py", line 295, in main
+    print("RESULT_JSON:" + json.dumps(payload, ensure_ascii=False))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USUARIO\AppData\Local\Programs\Python\Python314\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f3a7' in position 7568: character maps to <undefined>

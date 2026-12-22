@@ -1,0 +1,71 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< pe.edu.testing:unitarias >----------------------
+[INFO] Building Unitarias - verificacion del diseno de casos Semana 2 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 25014 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ unitarias ---
+[INFO] argLine set to -javaagent:C:\\Users\\USUARIO\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=D:\\testing-automatizacion\\unitarias\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ unitarias ---
+[INFO] skip non existing resourceDirectory D:\testing-automatizacion\unitarias\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ unitarias ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ unitarias ---
+[INFO] skip non existing resourceDirectory D:\testing-automatizacion\unitarias\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ unitarias ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug target 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ unitarias ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running pe.edu.testing.CalificadorTest
+BeforeAll
+BeforeEach
+AfterEach
+BeforeEach
+AfterEach
+BeforeEach
+AfterEach
+BeforeEach
+AfterEach
+BeforeEach
+AfterEach
+BeforeEach
+AfterEach
+BeforeEach
+AfterEach
+BeforeEach
+AfterEach
+BeforeEach
+AfterEach
+BeforeEach
+AfterEach
+AfterAll
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.201 s -- in pe.edu.testing.CalificadorTest
+[INFO] Running pe.edu.testing.CasosSemana2Test
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.420 s -- in pe.edu.testing.CasosSemana2Test
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.12:report (report) @ unitarias ---
+[INFO] Loading execution data file D:\testing-automatizacion\unitarias\target\jacoco.exec
+[INFO] Analyzed bundle 'Unitarias - verificacion del diseno de casos Semana 2' with 1 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.925 s
+[INFO] Finished at: 2026-12-22T10:31:13-05:00
+[INFO] ------------------------------------------------------------------------

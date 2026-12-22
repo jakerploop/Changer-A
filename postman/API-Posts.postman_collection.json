@@ -1,0 +1,93 @@
+{
+  "info": {
+    "name": "API Posts + TecnoShop (Semanas 5 y 6)",
+    "description": "Colección de integración: 5 peticiones encadenadas a la API pública JSONPlaceholder (guía) y 3 peticiones a la API local de TecnoShop.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://jsonplaceholder.typicode.com" },
+    { "key": "sutApi", "value": "http://127.0.0.1:8765/sut/api" }
+  ],
+  "item": [
+    {
+      "name": "GET post 1",
+      "request": { "method": "GET", "url": "{{baseUrl}}/posts/1" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "const body = pm.response.json();",
+        "pm.test('Tiene userId y title', () => { pm.expect(body).to.have.property('userId'); pm.expect(body.title).to.be.a('string'); });",
+        "pm.test('Responde en menos de 2500 ms', () => pm.expect(pm.response.responseTime).to.be.below(2500));",
+        "pm.collectionVariables.set('userId', body.userId);"
+      ] } }]
+    },
+    {
+      "name": "GET usuario del post",
+      "request": { "method": "GET", "url": "{{baseUrl}}/users/{{userId}}" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "pm.test('El id coincide con userId', () => pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get('userId'))));"
+      ] } }]
+    },
+    {
+      "name": "POST crear post",
+      "request": {
+        "method": "POST",
+        "body": { "mode": "urlencoded", "urlencoded": [
+          { "key": "title", "value": "mi post" },
+          { "key": "body", "value": "contenido" },
+          { "key": "userId", "value": "1" }
+        ] },
+        "url": "{{baseUrl}}/posts"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 201', () => pm.response.to.have.status(201));",
+        "pm.test('Devuelve id', () => pm.expect(pm.response.json()).to.have.property('id'));"
+      ] } }]
+    },
+    {
+      "name": "GET post inexistente",
+      "request": { "method": "GET", "url": "{{baseUrl}}/posts/99999" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 404', () => pm.response.to.have.status(404));"
+      ] } }]
+    },
+    {
+      "name": "DELETE post 1",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/posts/1" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));"
+      ] } }]
+    },
+    {
+      "name": "GET catálogo TecnoShop",
+      "request": { "method": "GET", "url": "{{sutApi}}/productos" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "const productos = pm.response.json();",
+        "pm.test('El catálogo tiene 6 productos', () => pm.expect(productos).to.have.lengthOf(6));",
+        "pm.test('Cada producto tiene id, title y precio', () => productos.forEach(p => { pm.expect(p).to.have.property('id'); pm.expect(p.title).to.be.a('string'); pm.expect(p.precio).to.be.a('number'); }));"
+      ] } }]
+    },
+    {
+      "name": "GET producto 1 TecnoShop",
+      "request": { "method": "GET", "url": "{{sutApi}}/productos/1" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "pm.test('Es Laptop Pro 14', () => pm.expect(pm.response.json().title).to.eql('Laptop Pro 14'));"
+      ] } }]
+    },
+    {
+      "name": "POST pedido TecnoShop",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"producto\":\"laptop-pro\",\"cantidad\":1}" },
+        "url": "{{sutApi}}/pedidos"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+        "pm.test('Devuelve id y estado registrado', () => { const b = pm.response.json(); pm.expect(b).to.have.property('id'); pm.expect(b.estado).to.eql('registrado'); });"
+      ] } }]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "proyecto": "Testing y Automatización de Pruebas Funcionales",
+  "semana": 2,
+  "indicador_logro": "C5.IL1. Describe técnicas de desarrollo de script en función del proceso formal de pruebas",
+  "sistema_bajo_prueba": {
+    "nombre": "TecnoShop (aplicación web propia)",
+    "url": "http://127.0.0.1:8765/sut/",
+    "descripcion": "Tienda de tecnología y servicio técnico desarrollada para este proyecto (tema propio, distinto al informe de referencia).",
+    "usuarios": {
+      "valido": "standard_user",
+      "bloqueado": "locked_out_user",
+      "administrador": "admin",
+      "clave_valida": "secret_sauce"
+    }
+  },
+  "criterio_aceptacion": {
+    "dado": "estoy en la página de login de TecnoShop",
+    "cuando": "ingreso usuario \"standard_user\" y clave \"secret_sauce\"",
+    "entonces": "veo la página de productos"
+  },
+  "nota_ejecucion": "Los campos resultado_obtenido, estado y evidencia se completan exclusivamente con datos de ejecuciones reales registradas en evidence/. Antes de ejecutar, su valor es null / pendiente.",
+  "casos": [
+    {
+      "id": "CP-01", "nombre": "Login válido", "descripcion": "Inicio de sesión con credenciales válidas",
+      "objetivo": "Verificar que un usuario válido accede al catálogo de productos tras autenticarse.",
+      "precondicion": "Navegador abierto en /sut/ sin sesión activa.",
+      "pasos": ["Ingresar \"standard_user\" en Username (id=user-name).", "Ingresar \"secret_sauce\" en Password (id=password).", "Hacer clic en Login (id=login-button).", "Verificar el título de la página de productos."],
+      "entrada": "standard_user / secret_sauce", "datos": {"usuario": "standard_user", "clave": "secret_sauce"},
+      "resultado_esperado": "Muestra \"Products\"", "prioridad": "Alta", "tipo": "Funcional",
+      "selector_principal": "span.title[data-test='title']"
+    },
+    {
+      "id": "CP-02", "nombre": "Clave incorrecta", "descripcion": "Rechazo de credenciales con clave inválida",
+      "objetivo": "Verificar que el sistema rechaza el acceso y muestra el mensaje de error cuando la clave no coincide.",
+      "precondicion": "Navegador abierto en /sut/ sin sesión activa.",
+      "pasos": ["Ingresar \"standard_user\" en Username.", "Ingresar \"mala\" en Password.", "Hacer clic en Login.", "Verificar el mensaje de error."],
+      "entrada": "standard_user / mala", "datos": {"usuario": "standard_user", "clave": "mala"},
+      "resultado_esperado": "Error \"do not match\"", "prioridad": "Alta", "tipo": "Funcional",
+      "selector_principal": "[data-test='error']"
+    },
+    {
+      "id": "CP-03", "nombre": "Usuario bloqueado", "descripcion": "Rechazo de acceso a un usuario bloqueado",
+      "objetivo": "Verificar que un usuario bloqueado no puede iniciar sesión y recibe el mensaje correspondiente.",
+      "precondicion": "Navegador abierto en /sut/ sin sesión activa.",
+      "pasos": ["Ingresar \"locked_out_user\" en Username.", "Ingresar \"secret_sauce\" en Password.", "Hacer clic en Login.", "Verificar el mensaje de error."],
+      "entrada": "locked_out_user / secret_sauce", "datos": {"usuario": "locked_out_user", "clave": "secret_sauce"},
+      "resultado_esperado": "Error \"locked out\"", "prioridad": "Alta", "tipo": "Funcional",
+      "selector_principal": "[data-test='error']"
+    },
+    {
+      "id": "CP-04", "nombre": "Campos vacíos", "descripcion": "Validación de campos obligatorios vacíos",
+      "objetivo": "Verificar que el formulario exige el usuario cuando se intenta iniciar sesión sin datos.",
+      "precondicion": "Navegador abierto en /sut/ sin sesión activa.",
+      "pasos": ["Dejar Username vacío.", "Dejar Password vacío.", "Hacer clic en Login.", "Verificar el mensaje de validación."],
+      "entrada": "vacío / vacío", "datos": {"usuario": "", "clave": ""},
+      "resultado_esperado": "Error \"Username is required\"", "prioridad": "Media", "tipo": "Funcional",
+      "selector_principal": "[data-test='error']"
+    },
+    {
+      "id": "CP-05", "nombre": "Agregar producto", "descripcion": "Añadir la Laptop Pro 14 al carrito de compras",
+      "objetivo": "Verificar que al agregar un producto el contador del carrito se incrementa a 1.",
+      "precondicion": "Sesión iniciada como standard_user en /sut/productos, carrito vacío.",
+      "pasos": ["Hacer clic en Add to cart de Laptop Pro 14 (id=add-to-cart-laptop-pro).", "Verificar el contador del carrito."],
+      "entrada": "Clic en Add to cart de la laptop", "datos": {"producto": "Laptop Pro 14", "precio": "$799.00"},
+      "resultado_esperado": "Contador del carrito = 1", "prioridad": "Media", "tipo": "Funcional",
+      "selector_principal": ".shopping_cart_badge"
+    },
+    {
+      "id": "CP-06", "nombre": "Ordenar por precio", "descripcion": "Ordenamiento ascendente de productos por precio",
+      "objetivo": "Verificar que la opción Price (low to high) ordena el catálogo mostrando el menor precio primero.",
+      "precondicion": "Sesión iniciada como standard_user en /sut/productos.",
+      "pasos": ["Seleccionar \"Price (low to high)\" en el selector de ordenamiento (value=lohi).", "Leer el primer precio de la lista de productos."],
+      "entrada": "Opción \"Price (low to high)\"", "datos": {"orden": "lohi", "primer_precio_esperado": "$7.99"},
+      "resultado_esperado": "Primer precio = $7.99", "prioridad": "Baja", "tipo": "Funcional",
+      "selector_principal": ".inventory_item_price"
+    },
+    {
+      "id": "CP-07", "nombre": "Quitar producto", "descripcion": "Eliminar la Laptop Pro 14 del carrito de compras",
+      "objetivo": "Verificar que al quitar el único producto del carrito desaparece el contador.",
+      "precondicion": "Sesión iniciada como standard_user con Laptop Pro 14 agregada (contador = 1).",
+      "pasos": ["Hacer clic en Remove de Laptop Pro 14 (id=remove-laptop-pro).", "Verificar que no exista el contador del carrito."],
+      "entrada": "Clic en Remove de la laptop", "datos": {"producto": "Laptop Pro 14"},
+      "resultado_esperado": "El contador desaparece", "prioridad": "Baja", "tipo": "Funcional",
+      "selector_principal": ".shopping_cart_badge"
+    },
+    {
+      "id": "CP-08", "nombre": "Compra completa", "descripcion": "Flujo completo de checkout con la Laptop Pro 14",
+      "objetivo": "Verificar que el flujo de compra finaliza correctamente al ingresar datos de envío válidos.",
+      "precondicion": "Sesión iniciada como standard_user con Laptop Pro 14 en el carrito.",
+      "pasos": ["Abrir el carrito (.shopping_cart_link) y hacer clic en Checkout (id=checkout).", "Ingresar First Name, Last Name y Postal Code.", "Hacer clic en Continue (id=continue) y luego en Finish (id=finish).", "Verificar el mensaje de confirmación."],
+      "entrada": "Laptop + datos de envío", "datos": {"producto": "Laptop Pro 14", "first_name": "Dalton", "last_name": "Pinto", "postal_code": "21001"},
+      "resultado_esperado": "Mensaje \"Thank you for your order!\"", "prioridad": "Alta", "tipo": "Funcional",
+      "selector_principal": ".complete-header"
+    }
+  ]
+}

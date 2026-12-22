@@ -1,0 +1,107 @@
+[
+  {
+    "id": "20261222_100746_822a",
+    "started_at": "2026-12-22T10:07:46-05:00",
+    "finished_at": "2026-12-22T10:08:27-05:00",
+    "duration_ms": 41097,
+    "status": "con_fallos",
+    "total": 17,
+    "passed": 15,
+    "failed": 2,
+    "case_ids": [],
+    "suites": {
+      "semana2": {
+        "tool": "Selenium WebDriver 4 + Chrome headless",
+        "total": 8,
+        "passed": 8,
+        "failed": 0
+      },
+      "newman": {
+        "tool": "Postman + Newman 6 (JSONPlaceholder)",
+        "total": 3,
+        "passed": 3,
+        "failed": 0
+      },
+      "junit": {
+        "tool": "JUnit 5 + Maven Surefire 3.2.5 + JaCoCo",
+        "total": 6,
+        "passed": 4,
+        "failed": 2
+      }
+    }
+  },
+  {
+    "id": "20261222_102057_199b",
+    "started_at": "2026-12-22T10:20:57-05:00",
+    "finished_at": "2026-12-22T10:24:19-05:00",
+    "duration_ms": 202058,
+    "status": "con_fallos",
+    "total": 65,
+    "passed": 49,
+    "failed": 16,
+    "case_ids": [],
+    "suites": {
+      "semana2": {
+        "tool": "Selenium WebDriver 4 + Chrome headless",
+        "total": 8,
+        "passed": 6,
+        "failed": 2
+      },
+      "newman": {
+        "tool": "Postman + Newman 6 (JSONPlaceholder + TecnoShop)",
+        "total": 8,
+        "passed": 8,
+        "failed": 0
+      },
+      "junit": {
+        "tool": "JUnit 5 + Maven Surefire 3.2.5 + JaCoCo",
+        "total": 16,
+        "passed": 15,
+        "failed": 1
+      },
+      "selenium": {
+        "tool": "Selenium 4 + TestNG + H2 (Maven)",
+        "total": 33,
+        "passed": 20,
+        "failed": 13
+      }
+    }
+  },
+  {
+    "id": "20261222_102950_a553",
+    "started_at": "2026-12-22T10:29:50-05:00",
+    "finished_at": "2026-12-22T10:33:29-05:00",
+    "duration_ms": 219073,
+    "status": "con_fallos",
+    "total": 65,
+    "passed": 54,
+    "failed": 11,
+    "case_ids": [],
+    "suites": {
+      "semana2": {
+        "tool": "Selenium WebDriver 4 + Chrome headless",
+        "total": 8,
+        "passed": 7,
+        "failed": 1
+      },
+      "newman": {
+        "tool": "Postman + Newman 6 (JSONPlaceholder + TecnoShop)",
+        "total": 8,
+        "passed": 8,
+        "failed": 0
+      },
+      "junit": {
+        "tool": "JUnit 5 + Maven Surefire 3.2.5 + JaCoCo",
+        "total": 16,
+        "passed": 16,
+        "failed": 0
+      },
+      "selenium": {
+        "tool": "Selenium 4 + TestNG + H2 (Maven)",
+        "total": 33,
+        "passed": 23,
+        "failed": 10
+      }
+    }
+  }
+]

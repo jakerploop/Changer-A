@@ -1,0 +1,411 @@
+{
+  "id": "20261222_100746_822a",
+  "started_at": "2026-12-22T10:07:46-05:00",
+  "finished_at": "2026-12-22T10:08:27-05:00",
+  "duration_ms": 41097,
+  "status": "con_fallos",
+  "suites": {
+    "semana2": {
+      "suite": "semana2",
+      "tool": "Selenium WebDriver 4 + Chrome headless",
+      "started_at": "2026-12-22T10:07:46-05:00",
+      "finished_at": "2026-12-22T10:08:22-05:00",
+      "duration_ms": 35381,
+      "total": 8,
+      "passed": 8,
+      "failed": 0,
+      "cases": [
+        {
+          "id": "CP-01",
+          "nombre": "Login válido",
+          "descripcion": "Inicio de sesión con credenciales válidas",
+          "objetivo": "Verificar que un usuario válido accede al catálogo de productos tras autenticarse.",
+          "procedimiento": "Ingresar \"standard_user\" en el campo Username (id=user-name). -> Ingresar \"secret_sauce\" en el campo Password (id=password). -> Hacer clic en Login (id=login-button). -> Verificar el título de la página de productos.",
+          "pasos": [
+            "Ingresar \"standard_user\" en el campo Username (id=user-name).",
+            "Ingresar \"secret_sauce\" en el campo Password (id=password).",
+            "Hacer clic en Login (id=login-button).",
+            "Verificar el título de la página de productos."
+          ],
+          "precondicion": "Navegador abierto en https://www.saucedemo.com sin sesión activa.",
+          "datos": "standard_user / secret_sauce",
+          "datos_detalle": {
+            "usuario": "standard_user",
+            "clave": "secret_sauce"
+          },
+          "esperado": "Muestra \"Products\"",
+          "obtenido": "Título mostrado: \"Products\"; URL: https://www.saucedemo.com/inventory.html",
+          "estado": "aprobado",
+          "prioridad": "Alta",
+          "tipo": "Funcional",
+          "evidencia": "evidence/runs/20261222_100746_822a/screenshots/CP-01.png",
+          "error": "",
+          "herramienta": "Selenium WebDriver 4 + Chrome headless",
+          "duracion_ms": 1566,
+          "intentos": 1
+        },
+        {
+          "id": "CP-02",
+          "nombre": "Clave incorrecta",
+          "descripcion": "Rechazo de credenciales con clave inválida",
+          "objetivo": "Verificar que el sistema rechaza el acceso y muestra el mensaje de error cuando la clave no coincide.",
+          "procedimiento": "Ingresar \"standard_user\" en Username. -> Ingresar \"mala\" en Password. -> Hacer clic en Login. -> Verificar el mensaje de error mostrado.",
+          "pasos": [
+            "Ingresar \"standard_user\" en Username.",
+            "Ingresar \"mala\" en Password.",
+            "Hacer clic en Login.",
+            "Verificar el mensaje de error mostrado."
+          ],
+          "precondicion": "Navegador abierto en https://www.saucedemo.com sin sesión activa.",
+          "datos": "standard_user / mala",
+          "datos_detalle": {
+            "usuario": "standard_user",
+            "clave": "mala"
+          },
+          "esperado": "Error \"do not match\"",
+          "obtenido": "Mensaje: \"Epic sadface: Username and password do not match any user in this service\"",
+          "estado": "aprobado",
+          "prioridad": "Alta",
+          "tipo": "Funcional",
+          "evidencia": "evidence/runs/20261222_100746_822a/screenshots/CP-02.png",
+          "error": "",
+          "herramienta": "Selenium WebDriver 4 + Chrome headless",
+          "duracion_ms": 982,
+          "intentos": 1
+        },
+        {
+          "id": "CP-03",
+          "nombre": "Usuario bloqueado",
+          "descripcion": "Rechazo de acceso a un usuario bloqueado",
+          "objetivo": "Verificar que un usuario bloqueado no puede iniciar sesión y recibe el mensaje correspondiente.",
+          "procedimiento": "Ingresar \"locked_out_user\" en Username. -> Ingresar \"secret_sauce\" en Password. -> Hacer clic en Login. -> Verificar el mensaje de error mostrado.",
+          "pasos": [
+            "Ingresar \"locked_out_user\" en Username.",
+            "Ingresar \"secret_sauce\" en Password.",
+            "Hacer clic en Login.",
+            "Verificar el mensaje de error mostrado."
+          ],
+          "precondicion": "Navegador abierto en https://www.saucedemo.com sin sesión activa.",
+          "datos": "locked_out_user / secret_sauce",
+          "datos_detalle": {
+            "usuario": "locked_out_user",
+            "clave": "secret_sauce"
+          },
+          "esperado": "Error \"locked out\"",
+          "obtenido": "Mensaje: \"Epic sadface: Sorry, this user has been locked out.\"",
+          "estado": "aprobado",
+          "prioridad": "Alta",
+          "tipo": "Funcional",
+          "evidencia": "evidence/runs/20261222_100746_822a/screenshots/CP-03.png",
+          "error": "",
+          "herramienta": "Selenium WebDriver 4 + Chrome headless",
+          "duracion_ms": 917,
+          "intentos": 1
+        },
+        {
+          "id": "CP-04",
+          "nombre": "Campos vacíos",
+          "descripcion": "Validación de campos obligatorios vacíos",
+          "objetivo": "Verificar que el formulario exige el usuario cuando se intenta iniciar sesión sin datos.",
+          "procedimiento": "Dejar Username vacío. -> Dejar Password vacío. -> Hacer clic en Login. -> Verificar el mensaje de validación.",
+          "pasos": [
+            "Dejar Username vacío.",
+            "Dejar Password vacío.",
+            "Hacer clic en Login.",
+            "Verificar el mensaje de validación."
+          ],
+          "precondicion": "Navegador abierto en https://www.saucedemo.com sin sesión activa.",
+          "datos": "vacío / vacío",
+          "datos_detalle": {
+            "usuario": "",
+            "clave": ""
+          },
+          "esperado": "Error \"Username is required\"",
+          "obtenido": "Mensaje: \"Epic sadface: Username is required\"",
+          "estado": "aprobado",
+          "prioridad": "Media",
+          "tipo": "Funcional",
+          "evidencia": "evidence/runs/20261222_100746_822a/screenshots/CP-04.png",
+          "error": "",
+          "herramienta": "Selenium WebDriver 4 + Chrome headless",
+          "duracion_ms": 1009,
+          "intentos": 1
+        },
+        {
+          "id": "CP-05",
+          "nombre": "Agregar producto",
+          "descripcion": "Añadir la mochila al carrito de compras",
+          "objetivo": "Verificar que al agregar un producto el contador del carrito se incrementa a 1.",
+          "procedimiento": "Hacer clic en Add to cart de Sauce Labs Backpack (id=add-to-cart-sauce-labs-backpack). -> Verificar el contador del carrito.",
+          "pasos": [
+            "Hacer clic en Add to cart de Sauce Labs Backpack (id=add-to-cart-sauce-labs-backpack).",
+            "Verificar el contador del carrito."
+          ],
+          "precondicion": "Sesión iniciada como standard_user en la página de productos, carrito vacío.",
+          "datos": "Clic en Add to cart de la mochila",
+          "datos_detalle": {
+            "producto": "Sauce Labs Backpack",
+            "precio": "$29.99"
+          },
+          "esperado": "Contador del carrito = 1",
+          "obtenido": "Contador del carrito = 1",
+          "estado": "aprobado",
+          "prioridad": "Media",
+          "tipo": "Funcional",
+          "evidencia": "evidence/runs/20261222_100746_822a/screenshots/CP-05.png",
+          "error": "",
+          "herramienta": "Selenium WebDriver 4 + Chrome headless",
+          "duracion_ms": 1293,
+          "intentos": 1
+        },
+        {
+          "id": "CP-06",
+          "nombre": "Ordenar por precio",
+          "descripcion": "Ordenamiento ascendente de productos por precio",
+          "objetivo": "Verificar que la opción Price (low to high) ordena el catálogo mostrando el menor precio primero.",
+          "procedimiento": "Seleccionar \"Price (low to high)\" en el selector de ordenamiento (value=lohi). -> Leer el primer precio de la lista de productos.",
+          "pasos": [
+            "Seleccionar \"Price (low to high)\" en el selector de ordenamiento (value=lohi).",
+            "Leer el primer precio de la lista de productos."
+          ],
+          "precondicion": "Sesión iniciada como standard_user en la página de productos.",
+          "datos": "Opción \"Price (low to high)\"",
+          "datos_detalle": {
+            "orden": "lohi",
+            "primer_precio_esperado": "$7.99"
+          },
+          "esperado": "Primer precio = $7.99",
+          "obtenido": "Primer precio = $7.99; primeros 3: ['$7.99', '$9.99', '$15.99']",
+          "estado": "aprobado",
+          "prioridad": "Baja",
+          "tipo": "Funcional",
+          "evidencia": "evidence/runs/20261222_100746_822a/screenshots/CP-06.png",
+          "error": "",
+          "herramienta": "Selenium WebDriver 4 + Chrome headless",
+          "duracion_ms": 1138,
+          "intentos": 1
+        },
+        {
+          "id": "CP-07",
+          "nombre": "Quitar producto",
+          "descripcion": "Eliminar la mochila del carrito de compras",
+          "objetivo": "Verificar que al quitar el único producto del carrito desaparece el contador.",
+          "procedimiento": "Hacer clic en Remove de Sauce Labs Backpack (id=remove-sauce-labs-backpack). -> Verificar que no exista el contador del carrito.",
+          "pasos": [
+            "Hacer clic en Remove de Sauce Labs Backpack (id=remove-sauce-labs-backpack).",
+            "Verificar que no exista el contador del carrito."
+          ],
+          "precondicion": "Sesión iniciada como standard_user con Sauce Labs Backpack agregada (contador = 1).",
+          "datos": "Clic en Remove de la mochila",
+          "datos_detalle": {
+            "producto": "Sauce Labs Backpack"
+          },
+          "esperado": "El contador desaparece",
+          "obtenido": "Contadores de carrito presentes: 0",
+          "estado": "aprobado",
+          "prioridad": "Baja",
+          "tipo": "Funcional",
+          "evidencia": "evidence/runs/20261222_100746_822a/screenshots/CP-07.png",
+          "error": "",
+          "herramienta": "Selenium WebDriver 4 + Chrome headless",
+          "duracion_ms": 1341,
+          "intentos": 1
+        },
+        {
+          "id": "CP-08",
+          "nombre": "Compra completa",
+          "descripcion": "Flujo completo de checkout con la mochila",
+          "objetivo": "Verificar que el flujo de compra finaliza correctamente al ingresar datos de envío válidos.",
+          "procedimiento": "Abrir el carrito ([data-test='shopping-cart-link']) y hacer clic en Checkout (id=checkout). -> Ingresar First Name, Last Name y Postal Code. -> Hacer clic en Continue (id=continue) y luego en Finish (id=finish). -> Verificar el mensaje de confirmación.",
+          "pasos": [
+            "Abrir el carrito ([data-test='shopping-cart-link']) y hacer clic en Checkout (id=checkout).",
+            "Ingresar First Name, Last Name y Postal Code.",
+            "Hacer clic en Continue (id=continue) y luego en Finish (id=finish).",
+            "Verificar el mensaje de confirmación."
+          ],
+          "precondicion": "Sesión iniciada como standard_user con Sauce Labs Backpack en el carrito.",
+          "datos": "Mochila + datos de envío",
+          "datos_detalle": {
+            "producto": "Sauce Labs Backpack",
+            "first_name": "Dalton",
+            "last_name": "Pinto",
+            "postal_code": "21001"
+          },
+          "esperado": "Mensaje \"Thank you for your order!\"",
+          "obtenido": "Mensaje: \"Thank you for your order!\"; URL: https://www.saucedemo.com/checkout-complete.html",
+          "estado": "aprobado",
+          "prioridad": "Alta",
+          "tipo": "Funcional",
+          "evidencia": "evidence/runs/20261222_100746_822a/screenshots/CP-08.png",
+          "error": "",
+          "herramienta": "Selenium WebDriver 4 + Chrome headless",
+          "duracion_ms": 1874,
+          "intentos": 1
+        }
+      ]
+    },
+    "newman": {
+      "suite": "newman",
+      "tool": "Postman + Newman 6 (JSONPlaceholder)",
+      "started_at": "2026-12-22T10:08:22-05:00",
+      "finished_at": "2026-12-22T10:08:23-05:00",
+      "duration_ms": 1326,
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "cases": [
+        {
+          "id": "API-01",
+          "nombre": "API-01: GET post 1 y captura de userId",
+          "descripcion": "Verificacion de integracion HTTP con Postman/Newman",
+          "objetivo": "Comprobar codigo HTTP y contrato de la respuesta de la API publica.",
+          "procedimiento": "GET https://['jsonplaceholder', 'typicode', 'com']/posts/1",
+          "datos": "JSONPlaceholder (sin credenciales)",
+          "esperado": "Todas las aserciones de la coleccion en verde",
+          "obtenido": "HTTP 200 en 273 ms | 3/3 aserciones aprobadas",
+          "estado": "aprobado",
+          "evidencia": "evidence/runs/20261222_100746_822a/reporte-api.html",
+          "error": "",
+          "herramienta": "Postman + Newman 6",
+          "duracion_ms": 273
+        },
+        {
+          "id": "API-02",
+          "nombre": "API-02: GET usuario del post encadenado",
+          "descripcion": "Verificacion de integracion HTTP con Postman/Newman",
+          "objetivo": "Comprobar codigo HTTP y contrato de la respuesta de la API publica.",
+          "procedimiento": "GET https://['jsonplaceholder', 'typicode', 'com']/users/1",
+          "datos": "JSONPlaceholder (sin credenciales)",
+          "esperado": "Todas las aserciones de la coleccion en verde",
+          "obtenido": "HTTP 200 en 60 ms | 2/2 aserciones aprobadas",
+          "estado": "aprobado",
+          "evidencia": "evidence/runs/20261222_100746_822a/reporte-api.html",
+          "error": "",
+          "herramienta": "Postman + Newman 6",
+          "duracion_ms": 60
+        },
+        {
+          "id": "API-03",
+          "nombre": "API-03: GET post inexistente devuelve 404",
+          "descripcion": "Verificacion de integracion HTTP con Postman/Newman",
+          "objetivo": "Comprobar codigo HTTP y contrato de la respuesta de la API publica.",
+          "procedimiento": "GET https://['jsonplaceholder', 'typicode', 'com']/posts/99999",
+          "datos": "JSONPlaceholder (sin credenciales)",
+          "esperado": "Todas las aserciones de la coleccion en verde",
+          "obtenido": "HTTP 404 en 69 ms | 1/1 aserciones aprobadas",
+          "estado": "aprobado",
+          "evidencia": "evidence/runs/20261222_100746_822a/reporte-api.html",
+          "error": "",
+          "herramienta": "Postman + Newman 6",
+          "duracion_ms": 69
+        }
+      ]
+    },
+    "junit": {
+      "suite": "junit",
+      "tool": "JUnit 5 + Maven Surefire 3.2.5 + JaCoCo",
+      "started_at": "2026-12-22T10:08:24-05:00",
+      "finished_at": "2026-12-22T10:08:27-05:00",
+      "duration_ms": 3661,
+      "total": 6,
+      "passed": 4,
+      "failed": 2,
+      "cases": [
+        {
+          "id": "JUNIT-01",
+          "nombre": "pe.edu.testing.CasosSemana2Test.camposObligatorios",
+          "descripcion": "Prueba unitaria del diseno de casos de la Semana 2",
+          "objetivo": "camposObligatorios",
+          "procedimiento": "mvn -f unitarias/pom.xml test (Arrange-Act-Assert)",
+          "datos": "semana-02-casos-de-prueba/casos.json",
+          "esperado": "Todas las aserciones JUnit 5 sin fallos",
+          "obtenido": "CP-01 tiene el campo pasos vacio ==> expected: <false> but was: <true>",
+          "estado": "fallido",
+          "evidencia": "evidence/runs/20261222_100746_822a/surefire-reports/TEST-pe.edu.testing.CasosSemana2Test.xml",
+          "error": "CP-01 tiene el campo pasos vacio ==> expected: <false> but was: <true>",
+          "herramienta": "JUnit 5 + Maven Surefire",
+          "duracion_ms": 30
+        },
+        {
+          "id": "JUNIT-02",
+          "nombre": "pe.edu.testing.CasosSemana2Test.sinResultadosInventados",
+          "descripcion": "Prueba unitaria del diseno de casos de la Semana 2",
+          "objetivo": "sinResultadosInventados",
+          "procedimiento": "mvn -f unitarias/pom.xml test (Arrange-Act-Assert)",
+          "datos": "semana-02-casos-de-prueba/casos.json",
+          "esperado": "Todas las aserciones JUnit 5 sin fallos",
+          "obtenido": "El catalogo de diseno no debe contener resultados inventados ==> expected: <false> but was: <true>",
+          "estado": "fallido",
+          "evidencia": "evidence/runs/20261222_100746_822a/surefire-reports/TEST-pe.edu.testing.CasosSemana2Test.xml",
+          "error": "El catalogo de diseno no debe contener resultados inventados ==> expected: <false> but was: <true>",
+          "herramienta": "JUnit 5 + Maven Surefire",
+          "duracion_ms": 24
+        },
+        {
+          "id": "JUNIT-03",
+          "nombre": "pe.edu.testing.CasosSemana2Test.coberturaDeFlujos",
+          "descripcion": "Prueba unitaria del diseno de casos de la Semana 2",
+          "objetivo": "coberturaDeFlujos",
+          "procedimiento": "mvn -f unitarias/pom.xml test (Arrange-Act-Assert)",
+          "datos": "semana-02-casos-de-prueba/casos.json",
+          "esperado": "Todas las aserciones JUnit 5 sin fallos",
+          "obtenido": "Sin fallos: aserciones JUnit 5 satisfechas",
+          "estado": "aprobado",
+          "evidencia": "evidence/runs/20261222_100746_822a/surefire-reports/TEST-pe.edu.testing.CasosSemana2Test.xml",
+          "error": "",
+          "herramienta": "JUnit 5 + Maven Surefire",
+          "duracion_ms": 3
+        },
+        {
+          "id": "JUNIT-04",
+          "nombre": "pe.edu.testing.CasosSemana2Test.prioridadesValidas",
+          "descripcion": "Prueba unitaria del diseno de casos de la Semana 2",
+          "objetivo": "prioridadesValidas",
+          "procedimiento": "mvn -f unitarias/pom.xml test (Arrange-Act-Assert)",
+          "datos": "semana-02-casos-de-prueba/casos.json",
+          "esperado": "Todas las aserciones JUnit 5 sin fallos",
+          "obtenido": "Sin fallos: aserciones JUnit 5 satisfechas",
+          "estado": "aprobado",
+          "evidencia": "evidence/runs/20261222_100746_822a/surefire-reports/TEST-pe.edu.testing.CasosSemana2Test.xml",
+          "error": "",
+          "herramienta": "JUnit 5 + Maven Surefire",
+          "duracion_ms": 3
+        },
+        {
+          "id": "JUNIT-05",
+          "nombre": "pe.edu.testing.CasosSemana2Test.identificadoresUnicos",
+          "descripcion": "Prueba unitaria del diseno de casos de la Semana 2",
+          "objetivo": "identificadoresUnicos",
+          "procedimiento": "mvn -f unitarias/pom.xml test (Arrange-Act-Assert)",
+          "datos": "semana-02-casos-de-prueba/casos.json",
+          "esperado": "Todas las aserciones JUnit 5 sin fallos",
+          "obtenido": "Sin fallos: aserciones JUnit 5 satisfechas",
+          "estado": "aprobado",
+          "evidencia": "evidence/runs/20261222_100746_822a/surefire-reports/TEST-pe.edu.testing.CasosSemana2Test.xml",
+          "error": "",
+          "herramienta": "JUnit 5 + Maven Surefire",
+          "duracion_ms": 2
+        },
+        {
+          "id": "JUNIT-06",
+          "nombre": "pe.edu.testing.CasosSemana2Test.criterioAceptacion",
+          "descripcion": "Prueba unitaria del diseno de casos de la Semana 2",
+          "objetivo": "criterioAceptacion",
+          "procedimiento": "mvn -f unitarias/pom.xml test (Arrange-Act-Assert)",
+          "datos": "semana-02-casos-de-prueba/casos.json",
+          "esperado": "Todas las aserciones JUnit 5 sin fallos",
+          "obtenido": "Sin fallos: aserciones JUnit 5 satisfechas",
+          "estado": "aprobado",
+          "evidencia": "evidence/runs/20261222_100746_822a/surefire-reports/TEST-pe.edu.testing.CasosSemana2Test.xml",
+          "error": "",
+          "herramienta": "JUnit 5 + Maven Surefire",
+          "duracion_ms": 1
+        }
+      ]
+    }
+  },
+  "total": 17,
+  "passed": 15,
+  "failed": 2,
+  "case_ids": []
+}

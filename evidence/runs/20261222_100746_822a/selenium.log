@@ -1,0 +1,10 @@
+[2026-12-22T10:07:46-05:00] Inicio Semana 2 | casos=['CP-01', 'CP-02', 'CP-03', 'CP-04', 'CP-05', 'CP-06', 'CP-07', 'CP-08'] | URL=https://www.saucedemo.com
+[2026-12-22T10:07:52-05:00] CP-01 Login válido: APROBADO (intentos=1) | esperado='Muestra "Products"' | obtenido='Título mostrado: "Products"; URL: https://www.saucedemo.com/inventory.html'
+[2026-12-22T10:07:56-05:00] CP-02 Clave incorrecta: APROBADO (intentos=1) | esperado='Error "do not match"' | obtenido='Mensaje: "Epic sadface: Username and password do not match any user in this service"'
+[2026-12-22T10:08:00-05:00] CP-03 Usuario bloqueado: APROBADO (intentos=1) | esperado='Error "locked out"' | obtenido='Mensaje: "Epic sadface: Sorry, this user has been locked out."'
+[2026-12-22T10:08:04-05:00] CP-04 Campos vacíos: APROBADO (intentos=1) | esperado='Error "Username is required"' | obtenido='Mensaje: "Epic sadface: Username is required"'
+[2026-12-22T10:08:08-05:00] CP-05 Agregar producto: APROBADO (intentos=1) | esperado='Contador del carrito = 1' | obtenido='Contador del carrito = 1'
+[2026-12-22T10:08:12-05:00] CP-06 Ordenar por precio: APROBADO (intentos=1) | esperado='Primer precio = $7.99' | obtenido='Primer precio = $7.99; primeros 3: ['$7.99', '$9.99', '$15.99']'
+[2026-12-22T10:08:17-05:00] CP-07 Quitar producto: APROBADO (intentos=1) | esperado='El contador desaparece' | obtenido='Contadores de carrito presentes: 0'
+[2026-12-22T10:08:22-05:00] CP-08 Compra completa: APROBADO (intentos=1) | esperado='Mensaje "Thank you for your order!"' | obtenido='Mensaje: "Thank you for your order!"; URL: https://www.saucedemo.com/checkout-complete.html'
+[2026-12-22T10:08:22-05:00] Fin | total=8 aprobados=8 fallidos=0

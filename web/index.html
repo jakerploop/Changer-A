@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Panel web de seguimiento y ejecución real de pruebas automatizadas — Semana 2">
+  <title>TecnoShop · Panel de Testing (Semanas 1–17)</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">TS</div>
+        <div>
+          <div class="brand-title">TecnoShop QA</div>
+          <div class="brand-sub">Semanas 1–17 · 2026-II</div>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Navegación principal">
+        <button class="nav-link active" data-section="panel"><span class="nav-icon">▦</span> Panel principal</button>
+        <button class="nav-link" data-section="semanas"><span class="nav-icon">▤</span> Semanas</button>
+        <button class="nav-link" data-section="casos"><span class="nav-icon">☑</span> Casos de prueba</button>
+        <button class="nav-link" data-section="ejecucion"><span class="nav-icon">▶</span> Ejecución de pruebas</button>
+        <button class="nav-link" data-section="evidencias"><span class="nav-icon">◫</span> Evidencias</button>
+        <button class="nav-link" data-section="reportes"><span class="nav-icon">◷</span> Reportes</button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="server-indicator"><span class="dot" id="server-dot"></span><span id="server-state">Conectando…</span></div>
+        <a class="repo-link" id="repo-link" href="https://github.com/pintozdalton-creator/testing-automatizacion.git" target="_blank" rel="noopener noreferrer">Ver repositorio ↗</a>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">☰</button>
+        <div class="topbar-title">
+          <span class="crumb">TecnoShop · Proyecto de Testing</span>
+          <h1 id="section-title">Panel principal</h1>
+        </div>
+        <div class="topbar-actions">
+          <span class="last-update" id="last-update">—</span>
+          <a class="btn btn-secondary btn-sm" href="/sut/" target="_blank" rel="noopener noreferrer">Abrir TecnoShop ↗</a>
+          <button class="btn btn-secondary btn-sm" id="btn-refresh">Actualizar</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div id="alert-bar" class="alert-bar hidden" role="alert"></div>
+
+        <!-- PANEL PRINCIPAL -->
+        <section class="section active" id="section-panel">
+          <div class="hero">
+            <div>
+              <span class="eyebrow">I.E.S.T.P. Manuel Núñez Butrón · 2026-II</span>
+              <h2 id="hero-project">TecnoShop · Testing y Automatización de Pruebas Funcionales</h2>
+              <p class="hero-desc" id="hero-desc">Tienda de tecnología y servicio técnico bajo prueba: cada resultado mostrado proviene de una ejecución real registrada por el servidor local.</p>
+              <div class="hero-meta" id="hero-meta"></div>
+            </div>
+            <div class="hero-action">
+              <button class="btn btn-primary" id="btn-quick-run">▶ Ejecutar Semana 2</button>
+              <span class="hint">Selenium WebDriver + Chrome headless sobre TecnoShop</span>
+            </div>
+          </div>
+
+          <div class="stats-grid" id="stats-grid"></div>
+
+          <div class="two-col">
+            <div class="card">
+              <div class="card-head"><h3>Semanas desarrolladas</h3><button class="link-btn" data-goto="semanas">Ver detalle →</button></div>
+              <div id="panel-weeks" class="stack"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Herramientas utilizadas</h3></div>
+              <div id="panel-tools" class="tool-list"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>Última ejecución registrada</h3><button class="link-btn" data-goto="reportes">Historial →</button></div>
+            <div id="panel-last-run"></div>
+          </div>
+        </section>
+
+        <!-- SEMANAS -->
+        <section class="section" id="section-semanas">
+          <div class="section-intro">
+            <h2>Semanas desarrolladas</h2>
+            <p>Avance conforme al sílabo (C5.IL1) y a la guía de trabajo semanal.</p>
+          </div>
+          <div id="weeks-list" class="weeks-grid"></div>
+          <div class="card">
+            <div class="card-head"><h3>Criterio de aceptación (Gherkin)</h3></div>
+            <div id="acceptance-criteria" class="gherkin"></div>
+          </div>
+        </section>
+
+        <!-- CASOS DE PRUEBA -->
+        <section class="section" id="section-casos">
+          <div class="section-intro">
+            <h2>Casos de prueba</h2>
+            <p>Matriz de la Semana 2 con resultados obtenidos de ejecuciones reales. Haga clic en una fila para ver la ficha completa.</p>
+          </div>
+          <div class="toolbar">
+            <input type="search" id="case-search" placeholder="Buscar ID, nombre, dato…" aria-label="Buscar casos">
+            <select id="case-status-filter" aria-label="Filtrar por estado">
+              <option value="">Todos los estados</option>
+              <option value="aprobado">Aprobados</option>
+              <option value="fallido">Fallidos</option>
+              <option value="pendiente">Pendientes</option>
+            </select>
+            <select id="case-priority-filter" aria-label="Filtrar por prioridad">
+              <option value="">Todas las prioridades</option>
+              <option value="Alta">Alta</option>
+              <option value="Media">Media</option>
+              <option value="Baja">Baja</option>
+            </select>
+            <span class="count-pill" id="cases-count"></span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="cases-table">
+              <thead><tr>
+                <th>ID</th><th>Nombre</th><th>Procedimiento</th><th>Datos</th>
+                <th>Resultado esperado</th><th>Resultado obtenido</th><th>Estado</th><th>Evidencia</th>
+              </tr></thead>
+              <tbody id="cases-body"><tr><td colspan="8" class="muted">Cargando casos…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- EJECUCIÓN -->
+        <section class="section" id="section-ejecucion">
+          <div class="section-intro">
+            <h2>Ejecución de pruebas</h2>
+            <p>El servidor inicia procesos reales de Selenium, Newman y Maven/JUnit, recoge su salida y guarda el historial y las evidencias. No se muestran resultados simulados.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>Seleccione la suite a ejecutar</h3><span class="security-note">Comandos fijos · sin ejecución arbitraria</span></div>
+            <div class="suite-grid" id="suite-grid">
+              <label class="suite-card selected">
+                <input type="radio" name="suite" value="semana2" checked>
+                <span class="suite-icon">◆</span>
+                <span class="suite-name">Semana 2 · Funcional</span>
+                <span class="suite-desc">Selenium WebDriver 4 · Chrome headless · SauceDemo</span>
+                <span class="suite-count">8 casos</span>
+              </label>
+              <label class="suite-card">
+                <input type="radio" name="suite" value="newman">
+                <span class="suite-icon">⇄</span>
+                <span class="suite-name">API · Postman / Newman</span>
+                <span class="suite-desc">Colección HTTP sobre JSONPlaceholder</span>
+                <span class="suite-count">3 peticiones</span>
+              </label>
+              <label class="suite-card">
+                <input type="radio" name="suite" value="junit">
+                <span class="suite-icon">✓</span>
+                <span class="suite-name">Unitarias · JUnit 5</span>
+                <span class="suite-desc">Validación del diseño de casos con Maven</span>
+                <span class="suite-count">6 pruebas</span>
+              </label>
+              <label class="suite-card">
+                <input type="radio" name="suite" value="all">
+                <span class="suite-icon">⚡</span>
+                <span class="suite-name">Todas las suites</span>
+                <span class="suite-desc">Ejecución completa: Selenium + Newman + JUnit</span>
+                <span class="suite-count">17 pruebas</span>
+              </label>
+            </div>
+
+            <div id="case-picker" class="case-picker">
+              <div class="picker-head">
+                <strong>Casos funcionales a ejecutar</strong>
+                <div><button class="link-btn" id="btn-select-all">Seleccionar todos</button> ·
+                     <button class="link-btn" id="btn-select-none">Ninguno</button></div>
+              </div>
+              <div id="case-checkboxes" class="case-checkboxes"></div>
+            </div>
+
+            <div class="run-actions">
+              <button class="btn btn-primary" id="btn-run">▶ Ejecutar pruebas</button>
+              <button class="btn btn-secondary hidden" id="btn-rerun">↻ Volver a ejecutar</button>
+              <span class="run-status" id="run-status"></span>
+            </div>
+          </div>
+
+          <div class="card hidden" id="run-progress-card">
+            <div class="progress-head"><strong id="progress-title">Ejecutando pruebas reales…</strong><span id="progress-time">0 s</span></div>
+            <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+            <p class="muted">No cierre esta pestaña; el servidor está ejecutando el proceso de testing y recogiendo la salida.</p>
+          </div>
+
+          <div class="card hidden" id="run-result-card">
+            <div class="card-head"><h3>Resultado de la ejecución</h3><span id="run-result-meta"></span></div>
+            <div class="result-summary" id="run-result-summary"></div>
+            <div class="toolbar">
+              <select id="result-suite-filter" aria-label="Filtrar suite del resultado"><option value="">Todas las suites</option></select>
+              <select id="result-status-filter" aria-label="Filtrar estado del resultado">
+                <option value="">Todos los estados</option>
+                <option value="aprobado">Aprobados</option>
+                <option value="fallido">Fallidos</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>ID</th><th>Prueba</th><th>Herramienta</th><th>Resultado esperado</th><th>Resultado obtenido / Error</th><th>Estado</th><th>Evidencia</th></tr></thead>
+                <tbody id="run-result-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- EVIDENCIAS -->
+        <section class="section" id="section-evidencias">
+          <div class="section-intro">
+            <h2>Evidencias</h2>
+            <p>Capturas de pantalla, reportes, registros de ejecución y resultados JSON generados por las pruebas.</p>
+          </div>
+          <div class="toolbar">
+            <input type="search" id="evidence-search" placeholder="Buscar archivo o ejecución…" aria-label="Buscar evidencias">
+            <select id="evidence-category" aria-label="Filtrar categoría">
+              <option value="">Todas las categorías</option>
+              <option value="Captura de pantalla">Capturas de pantalla</option>
+              <option value="Reporte HTML">Reportes HTML</option>
+              <option value="Resultados JSON">Resultados JSON</option>
+              <option value="Registro de ejecución">Registros de ejecución</option>
+              <option value="Reporte Surefire / JUnit">Reportes JUnit</option>
+            </select>
+            <span class="count-pill" id="evidence-count"></span>
+          </div>
+          <div class="evidence-grid" id="evidence-grid"></div>
+        </section>
+
+        <!-- REPORTES -->
+        <section class="section" id="section-reportes">
+          <div class="section-intro">
+            <h2>Reportes e historial</h2>
+            <p>Estadísticas calculadas exclusivamente a partir de ejecuciones reales registradas en el servidor.</p>
+          </div>
+          <div class="stats-grid" id="report-stats"></div>
+          <div class="card">
+            <div class="card-head"><h3>Historial de ejecuciones</h3><span class="muted" id="history-count"></span></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Fecha y hora</th><th>ID de ejecución</th><th>Suites</th><th>Total</th><th>Aprobadas</th><th>Fallidas</th><th>Éxito</th><th>Duración</th><th>Detalle</th></tr></thead>
+                <tbody id="history-body"><tr><td colspan="9" class="muted">Sin ejecuciones registradas todavía.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal de detalle de caso -->
+  <div class="modal-backdrop hidden" id="case-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-case-title">
+      <div class="modal-head"><h3 id="modal-case-title"></h3><button class="icon-btn" data-close="case-modal" aria-label="Cerrar">✕</button></div>
+      <div class="modal-body" id="modal-case-body"></div>
+    </div>
+  </div>
+
+  <!-- Modal de acceso con token -->
+  <div class="modal-backdrop hidden" id="auth-modal">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <div class="modal-head"><h3 id="auth-title">Acceso al panel de testing</h3></div>
+      <div class="modal-body">
+        <p class="muted">Este servidor requiere el token mostrado en la consola al iniciarlo.</p>
+        <input type="password" id="auth-token" placeholder="Token de acceso" autocomplete="off">
+        <button class="btn btn-primary full" id="btn-auth">Entrar</button>
+        <p class="error-text hidden" id="auth-error">Token incorrecto</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visor de imágenes -->
+  <div class="modal-backdrop hidden" id="image-modal">
+    <div class="modal modal-image" role="dialog" aria-modal="true">
+      <div class="modal-head"><h3 id="image-title">Evidencia</h3><button class="icon-btn" data-close="image-modal" aria-label="Cerrar">✕</button></div>
+      <div class="modal-body image-body"><img id="image-full" alt="Captura de evidencia"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
